@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Styling & JavaScript</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #f0f9ff, #cbebff);
+      color: #333;
+    }
+
+    header {
+      background: #0077b6;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    section {
+      background: white;
+      margin: 20px 0;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #023e8a;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+
+    /* Quiz Section */
+    .quiz-question {
+      font-size: 1.2rem;
+      margin: 10px 0;
+    }
+    .quiz-options button {
+      display: block;
+      margin: 8px 0;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #90e0ef;
+      transition: 0.3s;
+    }
+    .quiz-options button:hover {
+      background: #48cae4;
+      color: white;
+    }
+
+    /* Carousel */
+    .carousel {
+      position: relative;
+      max-width: 100%;
+      height: 250px;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .carousel img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      display: none;
+    }
+    .carousel img.active {
+      display: block;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+    .carousel-btn.left { left: 10px; }
+    .carousel-btn.right { right: 10px; }
+
+    /* Joke API Box */
+    .api-box {
+      text-align: center;
+    }
+    .api-box button {
+      padding: 10px 20px;
+      background: #00b4d8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .api-box button:hover {
+      background: #0077b6;
+    }
+    .joke {
+      margin-top: 15px;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      header {
+        font-size: 1.5rem;
+        padding: 15px;
+      }
+      .carousel {
+        height: 180px;
+      }
+      .carousel img {
+        height: 180px;
+      }
+    }
+    @media (max-width: 500px) {
+      body {
+        font-size: 14px;
+      }
+      header {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>🌐 Advanced Styling & JavaScript Demo</header>
+
+  <div class="container">
+
+    <!-- Responsive Design -->
+    <section>
+      <h2>1. Responsive Design</h2>
+      <p>Resize this page to see how the design adapts for mobile, tablet, and desktop using media queries.</p>
+    </section>
+
+    <!-- Quiz -->
+    <section>
+      <h2>2. Interactive Quiz</h2>
+      <p class="quiz-question">What does CSS stand for?</p>
+      <div class="quiz-options">
+        <button onclick="checkAnswer(this, false)">Computer Style Sheets</button>
+        <button onclick="checkAnswer(this, true)">Cascading Style Sheets</button>
+        <button onclick="checkAnswer(this, false)">Creative Style System</button>
+      </div>
+      <p id="quiz-result"></p>
+    </section>
+
+    <!-- Carousel -->
+    <section>
+      <h2>Image Carousel</h2>
+      <div class="carousel">
+        <img src="https://picsum.photos/id/1015/800/400" class="active">
+        <img src="https://picsum.photos/id/1025/800/400">
+        <img src="https://picsum.photos/id/1041/800/400">
+        <button class="carousel-btn left" onclick="prevImage()">&#10094;</button>
+        <button class="carousel-btn right" onclick="nextImage()">&#10095;</button>
+      </div>
+    </section>
+
+    <!-- API Fetch -->
+    <section>
+      <h2>3. Fetch Data from API</h2>
+      <div class="api-box">
+        <button onclick="getJoke()">Get a Joke 😂</button>
+        <p class="joke" id="joke"></p>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // Quiz Function
+    function checkAnswer(btn, correct) {
+      const result = document.getElementById("quiz-result");
+      if (correct) {
+        result.textContent = "✅ Correct! CSS means Cascading Style Sheets.";
+        result.style.color = "green";
+      } else {
+        result.textContent = "❌ Wrong! Try again.";
+        result.style.color = "red";
+      }
+    }
+
+    // Carousel Functions
+    let currentIndex = 0;
+    const images = document.querySelectorAll(".carousel img");
+
+    function showImage(index) {
+      images.forEach((img, i) => {
+        img.classList.remove("active");
+        if (i === index) img.classList.add("active");
+      });
+    }
+
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      showImage(currentIndex);
+    }
+
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage(currentIndex);
+    }
+
+    // API Fetch Joke
+    async function getJoke() {
+      const res = await fetch("https://v2.jokeapi.dev/joke/Any?type=single");
+      const data = await res.json();
+      document.getElementById("joke").textContent = data.joke;
+    }
+  </script>
+</body>
+</html>
